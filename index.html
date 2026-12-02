@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPG For Me</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{--sky:#8ec9e8;--sage:#9db89a;--orange:#f7b37a;--ink:#23424f;--muted:#5d7580;--bg:#f5faf8;--card:#ffffff;--line:#d9e6e2;--sky-soft:#e3f2fa;--sage-soft:#e6efe4;--orange-soft:#fdebd9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e8f3f1;--muted:#a9bfc4;--bg:#14232a;--card:#1c3039;--line:#2d4651;--sky-soft:#1f3a47;--sage-soft:#233a2f;--orange-soft:#42332a;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e8f3f1;--muted:#a9bfc4;--bg:#14232a;--card:#1c3039;--line:#2d4651;--sky-soft:#1f3a47;--sage-soft:#233a2f;--orange-soft:#42332a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Outfit,"Segoe UI",system-ui,sans-serif;font-size:1.05rem;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;padding:.5rem 0 1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.5rem;color:var(--ink);text-decoration:none}
+.logo svg{width:44px;height:44px}
+nav{display:flex;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem}
+nav a{color:var(--muted);text-decoration:none;padding:.45rem 1rem;border-radius:999px;font-weight:500}
+nav a[aria-current="page"]{background:var(--sage);color:#17302a}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero{background:var(--sky-soft);border-radius:28px;padding:2rem 1.5rem;margin:.5rem 0 1.5rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 .6rem;font-weight:700}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+label{display:block;font-weight:600;margin:0 0 .4rem}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:.75rem 1rem}
+textarea{min-height:110px;resize:vertical}
+.field{margin-bottom:1.25rem}
+.hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 .6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;cursor:pointer;color:var(--ink);background:var(--sage-soft);border:2px solid transparent;border-radius:999px;padding:.4rem .9rem}
+.chip[aria-pressed="true"]{background:var(--sage);color:#17302a;border-color:var(--ink)}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--orange);color:#3a2410;border:0;border-radius:999px;padding:.85rem 1.6rem}
+.btn:hover{filter:brightness(.96)}
+.empty{text-align:center;padding:2.5rem 1.5rem}
+.empty h2{margin:0 0 .5rem}
+.empty p{color:var(--muted);margin:0 auto 1.25rem;max-width:44ch}
+.saved{color:var(--muted);font-size:.95rem;margin-left:.75rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin:1rem 0}.swap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.25rem;display:flex;flex-direction:column;gap:.45rem}.from{color:var(--muted);font-size:.95rem}.swap h3{margin:0;font-size:1.2rem;line-height:1.25}.why{margin:0}.store{display:inline-block;background:var(--sky-soft);border-radius:999px;padding:.15rem .7rem;font-size:.9rem}.price{font-weight:600}.tg span{display:inline-block;background:var(--sage-soft);border-radius:999px;padding:.1rem .6rem;font-size:.85rem;margin:0 .3rem .3rem 0}.btn.add{margin-top:auto;padding:.6rem 1rem}.btn.add[aria-pressed='true']{background:var(--sage);color:#17302a}fieldset.diet{border:0;padding:0;margin:0}fieldset.diet legend{font-weight:600;padding:0;margin-bottom:.5rem}.chk input{margin-right:.45rem;accent-color:#5f8a64}.chk:has(input:checked){background:var(--sage);color:#17302a;border-color:var(--ink)}.note{color:var(--muted);font-size:.95rem;margin:1rem 0}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline}.sum .tot b{font-size:2rem}.bar{height:12px;background:var(--sage-soft);border-radius:99px;overflow:hidden;margin:.6rem 0}.bar i{display:block;height:100%;background:var(--sage)}.sum.over .bar i{background:var(--orange)}.sum p{margin:.2rem 0 0;color:var(--muted)}#out .card{margin-top:1rem}.st{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .5rem;font-size:1.2rem}.li{list-style:none;margin:0;padding:0}.li li{display:grid;grid-template-columns:1fr auto auto;gap:.4rem 1rem;align-items:center;padding:.75rem 0;border-top:1px solid var(--line)}.li li:first-child{border-top:0}.li.sg li{grid-template-columns:1fr auto}.nm small{display:block;color:var(--muted)}.flag{display:inline-block;font-style:normal;background:var(--orange-soft);border-radius:999px;padding:.05rem .6rem;font-size:.85rem;margin-top:.2rem}.qt{display:flex;align-items:center;gap:.6rem}.sm{font:inherit;width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.pr{font-weight:600;text-align:right}.rm{grid-column:1/-1;justify-self:start;font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}.sm2{padding:.5rem 1.1rem}.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.25rem 0}.btn.alt{background:var(--sky);color:#0f2f3f}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}@media print{header,.tools{display:none}body{background:#fff;color:#000}.card{border:1px solid #bbb}}
+.skip{position:absolute;left:-999px;top:0;font:inherit;background:var(--orange);color:#3a2410;border:0;padding:.6rem 1rem;border-radius:0 0 12px 12px;z-index:5}.skip:focus{left:1rem}main:focus{outline:none}.chip{padding:.55rem 1rem;min-height:44px}.chk{display:inline-flex;align-items:center}.chk:focus-within{outline:3px solid var(--orange);outline-offset:2px}.chk input{width:1.1rem;height:1.1rem}.sm{width:2.75rem;height:2.75rem}.btn{min-height:44px}.rm{min-height:44px;display:inline-flex;align-items:center}nav a{min-height:44px;display:inline-flex;align-items:center}footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}@media (max-width:560px){.wrap{padding:.75rem 1rem 2.5rem}header{justify-content:center}nav{width:100%;justify-content:space-between}nav a{padding:.45rem .6rem;font-size:.95rem;flex:1;justify-content:center;text-align:center}.hero{padding:1.5rem 1.1rem;border-radius:22px}.card{padding:1.1rem}.li li{grid-template-columns:1fr auto}.li li .nm{grid-column:1;grid-row:1}.li li .pr{grid-column:2;grid-row:1}.li li .qt{grid-column:1;grid-row:2}.li li .rm{grid-column:2;grid-row:2;justify-self:end}.tools .btn{flex:1 1 100%}.sum .tot b{font-size:1.7rem}}@media print{footer,.skip{display:none}}
+</style>
+</head>
+<body>
+<button class="skip" id="skip" type="button">Skip to main content</button>
+<div class="wrap">
+<header>
+<a class="logo" href="#home" aria-label="CPG For Me home">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#8ec9e8"/><path d="M9 14h5l4 15h16l4-11H16" fill="none" stroke="#23424f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="36" r="3" fill="#23424f"/><circle cx="32" cy="36" r="3" fill="#23424f"/><path d="M22 14c0-4 4-6 8-5-1 4-4 6-8 5z" fill="#9db89a"/></svg>
+<span>CPG For Me</span>
+</a>
+<nav aria-label="Main">
+<a href="#home" data-route="home">Home</a>
+<a href="#search" data-route="search">Brand search</a>
+<a href="#list" data-route="list">My list</a>
+</nav>
+</header>
+<main id="view" tabindex="-1"></main>
+<footer><p>Prices and availability are estimates and vary by store, so check labels and prices before you shop. CPG For Me shares general food information, not medical or nutrition advice. Brand names belong to their owners, and this site isn’t affiliated with them or with the stores listed.</p></footer>
+</div>
+<script>
+(function(){
+var KEY="cpgforme:v1";
+var state={name:"",goals:"",tags:[],list:[],budget:"",qty:{}};
+try{var s=localStorage.getItem(KEY);if(s){state=Object.assign(state,JSON.parse(s))}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var TAGS=['Lower calorie','Lower sugar','Zero sugar','Higher protein','Fewer ingredients','Gluten-free','Dairy-free'];
+var view=document.getElementById("view");
+
+function home(){
+  view.innerHTML='<section class="hero"><h1 id="hi"></h1><p>Tell us what’s in your pantry and what you want more of. We’ll suggest cleaner swaps and build your weekly grocery list.</p></section>'+
+  '<section class="card"><div class="field"><label for="nm">What’s your name?</label><input type="text" id="nm" autocomplete="given-name" placeholder="Your first name"></div>'+
+  '<div class="field"><label for="gl">What are you looking for?</label><p class="hint">For example: “I’m looking for a cleaner option with fewer calories, zero sugar, and more protein.”</p>'+
+  '<div class="chips" id="chips"></div><div style="height:.75rem"></div><textarea id="gl" placeholder="Describe your goals in your own words"></textarea></div>'+
+  '<button class="btn" id="go">Save and find swaps</button><span class="saved" id="sv" role="status"></span></section>';
+  var hi=document.getElementById("hi"),nm=document.getElementById("nm"),gl=document.getElementById("gl"),chips=document.getElementById("chips");
+  function greet(){hi.textContent=state.name?"Hi, "+state.name+"! Let’s make your pantry cleaner.":"Hi there! Let’s make your pantry cleaner."}
+  nm.value=state.name;gl.value=state.goals;greet();
+  nm.addEventListener("input",function(){state.name=nm.value.trim();greet();save()});
+  gl.addEventListener("input",function(){state.goals=gl.value;save()});
+  TAGS.forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;
+    b.setAttribute("aria-pressed",state.tags.indexOf(t)>-1);
+    b.addEventListener("click",function(){
+      var i=state.tags.indexOf(t);if(i>-1){state.tags.splice(i,1)}else{state.tags.push(t)}
+      b.setAttribute("aria-pressed",i===-1);save();
+    });
+    chips.appendChild(b);
+  });
+  document.getElementById("go").addEventListener("click",function(){save();location.hash="search"});
+}
+function placeholder(title,text){
+  view.innerHTML='<section class="card empty"><h2>'+title+'</h2><p>'+text+'</p><a class="btn" style="text-decoration:none;display:inline-block" href="#home">Back to home</a></section>';
+}
+var WF='Whole Foods Market',SP='Sprouts Farmers Market',GE='Gelson’s',ER='Erewhon';var CODES=['lc','ls','zs','hp','fi','gf','df'];var CAT=['Cereal','Snacks','Beverages','Dairy & plant milks','Condiments & sauces','Bread & grains','Frozen meals','Protein bars & treats'];
+var DATA=[['Kellogg’s Frosted Flakes',CAT[0],'Catalina Crunch Honey Graham',SP,8.99,'Zero sugar with more protein and fiber.','gf,df,zs,hp'],['General Mills Cheerios',CAT[0],'Nature’s Path Organic Heritage Flakes',WF,5.49,'Organic whole grains with little added sugar.','df,ls,fi'],['Kellogg’s Froot Loops',CAT[0],'Three Wishes Grain-Free Cereal',WF,7.99,'No artificial dyes, grain-free, more protein.','gf,df,hp,ls'],['Quaker Instant Oatmeal',CAT[0],'Bob’s Red Mill Organic Rolled Oats',SP,5.49,'One ingredient and no added sugar.','df,zs,fi'],['Post Honey Bunches of Oats',CAT[0],'Seven Sundays Muesli',ER,8.99,'Whole oats, nuts and seeds with less sugar.','ls,fi'],['Lay’s Classic Chips',CAT[1],'Siete Sea Salt Tortilla Chips',GE,4.99,'Avocado oil, grain-free, short ingredient list.','gf,df,fi'],['Doritos Nacho Cheese',CAT[1],'Late July Organic Nacho Chips',SP,3.99,'Organic corn with no artificial flavors.','gf,fi'],['Cheetos Puffs',CAT[1],'Hippeas White Cheddar Chickpea Puffs',WF,3.99,'Chickpea-based, so more protein and fiber.','gf,hp'],['Pringles Original',CAT[1],'Jackson’s Honest Avocado Oil Potato Chips',WF,4.49,'Three simple ingredients, cooked in avocado oil.','gf,df,fi'],['Goldfish Crackers',CAT[1],'Annie’s Organic Cheddar Bunnies',WF,3.99,'Organic, with no artificial colors.','fi'],['Coca-Cola',CAT[2],'Olipop Vintage Cola',WF,2.99,'Far less sugar, plus prebiotic fiber.','gf,df,ls,lc'],['Pepsi',CAT[2],'Poppi Classic Cola',SP,2.49,'Lower sugar with apple cider vinegar and prebiotics.','gf,df,ls,lc'],['Gatorade',CAT[2],'Nuun Sport Electrolyte Tablets',SP,7.49,'Electrolytes without the sugar load.','gf,df,ls,lc'],['Sprite',CAT[2],'Zevia Zero Sugar Lemon Lime Twist',WF,5.99,'Zero sugar, sweetened with stevia.','gf,df,zs,lc'],['Starbucks Bottled Frappuccino',CAT[2],'Califia Farms Almond Cold Brew Latte',WF,3.99,'Plant-based with less sugar.','df,ls'],['Coffee mate Creamer',CAT[3],'Nutpods Unsweetened Creamer',SP,3.99,'Zero sugar and dairy-free.','gf,df,zs,lc'],['Yoplait Yogurt',CAT[3],'Siggi’s Vanilla Skyr',GE,2.19,'More protein and much less sugar.','gf,hp,ls'],['Dannon Yogurt',CAT[3],'Kite Hill Almond Milk Yogurt',WF,1.99,'Plant-based with a short ingredient list.','gf,df,fi'],['Kraft Singles',CAT[3],'Organic Valley Organic Cheddar Slices',WF,5.49,'Real organic cheese, less processed.','gf,fi'],['Silk Almond Milk',CAT[3],'Malk Unsweetened Almond Milk',ER,6.99,'Just almonds, water and salt.','gf,df,zs,fi,lc'],['Heinz Ketchup',CAT[4],'Primal Kitchen Unsweetened Ketchup',WF,5.99,'No added sugar.','gf,df,zs,ls'],['Hidden Valley Ranch',CAT[4],'Primal Kitchen Ranch Dressing',SP,7.49,'Avocado oil base and dairy-free.','gf,df,fi'],['Hellmann’s Mayonnaise',CAT[4],'Primal Kitchen Avocado Oil Mayo',GE,8.99,'Made with avocado oil, no added sugar.','gf,df,zs'],['Ragú Pasta Sauce',CAT[4],'Rao’s Homemade Marinara',GE,8.99,'Simple ingredients, no added sugar.','gf,df,zs,fi'],['Kraft Barbecue Sauce',CAT[4],'Primal Kitchen Unsweetened BBQ Sauce',WF,6.99,'Sweetened with fruit, no refined sugar.','gf,df,ls'],['Wonder Bread',CAT[5],'Dave’s Killer Bread 21 Whole Grains',SP,6.49,'Organic whole grains, more fiber and protein.','df,hp'],['Uncle Ben’s Rice',CAT[5],'Lundberg Organic Brown Basmati Rice',WF,5.99,'One ingredient, organic and whole grain.','gf,df,fi'],['Kraft Mac & Cheese',CAT[5],'Banza Chickpea Mac & Cheese',SP,2.99,'Chickpea pasta with more protein.','gf,hp'],['Mission Flour Tortillas',CAT[5],'Siete Almond Flour Tortillas',ER,6.99,'Grain-free with a short ingredient list.','gf,df,fi'],['Ritz Crackers',CAT[5],'Simple Mills Almond Flour Crackers',GE,5.99,'Made with almond flour and few ingredients.','gf,df,fi'],['Stouffer’s Mac & Cheese',CAT[6],'Amy’s Organic Mac & Cheese',WF,5.99,'Organic ingredients, no artificial additives.','fi'],['Hot Pockets',CAT[6],'Amy’s Black Bean Burrito',SP,4.49,'Organic and plant-based.','df,fi'],['DiGiorno Pizza',CAT[6],'Banza Chickpea Crust Pizza',WF,9.99,'Chickpea crust with more protein.','gf,hp'],['Lean Cuisine Meals',CAT[6],'Kevin’s Natural Foods Chicken Bowl',ER,8.99,'Clean ingredients with more protein.','gf,df,hp,fi'],['Eggo Waffles',CAT[6],'Kodiak Power Waffles',SP,5.49,'Whole grains with more protein.','hp'],['Snickers Bar',CAT[7],'GoMacro Peanut Butter Protein Bar',SP,2.99,'Organic, plant-based protein.','gf,df,hp'],['Nature Valley Granola Bars',CAT[7],'Perfect Bar Peanut Butter',ER,3.99,'Whole-food ingredients with more protein.','gf,hp,fi'],['Pop-Tarts',CAT[7],'Simple Mills Soft Baked Oat Bars',GE,5.49,'Fewer ingredients and less sugar.','gf,df,ls,fi'],['Oreo Cookies',CAT[7],'Partake Chocolate Chip Cookies',WF,5.99,'Allergy-friendly with less sugar.','gf,df,ls']];
+function norm(s){return s.toLowerCase().replace(/[’']/g,'')}
+function updateCount(){var a=document.querySelectorAll('nav a')[2];if(a)a.textContent='My list'+(state.list.length?' ('+state.list.length+')':'')}
+function searchPage(){var q='',cat='All';
+view.innerHTML=`<section class='card'><div class='field'><label for='q'>Which brand is in your pantry?</label><input type='text' id='q' autocomplete='off' placeholder='Try Coca-Cola, Cheerios, or Doritos'></div><div class='field'><label id='cl'>Category</label><div class='chips' id='cats' role='group' aria-labelledby='cl'></div></div><fieldset class='diet'><legend>Dietary preferences</legend><div class='chips' id='diet'></div></fieldset></section><p class='note' id='msg' role='status'></p><div class='grid' id='res'></div><p class='note'>Prices are estimates and availability varies by store. Always check the label.</p>`;
+var inp=document.getElementById('q'),cats=document.getElementById('cats'),diet=document.getElementById('diet'),msg=document.getElementById('msg'),res=document.getElementById('res');
+function drawCats(){cats.innerHTML='';['All'].concat(CAT).forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=function(){cat=c;drawCats();render()};cats.appendChild(b)})}
+TAGS.forEach(function(t){var l=document.createElement('label');l.className='chip chk';var c=document.createElement('input');c.type='checkbox';c.checked=state.tags.indexOf(t)>-1;c.onchange=function(){var i=state.tags.indexOf(t);if(c.checked&&i<0)state.tags.push(t);if(!c.checked&&i>-1)state.tags.splice(i,1);save();render()};l.appendChild(c);l.appendChild(document.createTextNode(t));diet.appendChild(l)});
+inp.addEventListener('input',function(){q=inp.value;render()});
+res.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var i=+b.dataset.i,k=state.list.indexOf(i);if(k>-1){state.list.splice(k,1)}else{state.list.push(i)}save();b.setAttribute('aria-pressed',k<0);b.textContent=k<0?'Added to list':'Add to list';updateCount()});
+function card(i){var r=DATA[i],on=state.list.indexOf(i)>-1;return `<article class='swap'><div class='from'>Instead of ${r[0]}</div><h3>${r[2]}</h3><p class='why'>${r[5]}</p><div><span class='store'>${r[3]}</span> <span class='price'>~$${r[4].toFixed(2)}</span></div><div class='tg'>${r[6].split(',').map(function(c){return '<span>'+TAGS[CODES.indexOf(c)]+'</span>'}).join('')}</div><button type='button' class='btn add' data-i='${i}' aria-pressed='${on}'>${on?'Added to list':'Add to list'}</button></article>`}
+function render(){var nq=norm(q).trim(),words=nq.split(/\s+/).filter(function(w){return w.length>2}),need=state.tags.map(function(t){return CODES[TAGS.indexOf(t)]}).filter(Boolean);res.innerHTML='';
+if(!nq&&cat==='All'&&!need.length){msg.textContent='Type a brand or pick a category to see cleaner swaps.';return}
+var out=[];DATA.forEach(function(r,i){var h=norm(r[0]+' '+r[2]+' '+r[1]);var a=!words.length||words.some(function(w){return h.indexOf(w)>-1});var b=cat==='All'||r[1]===cat;var c=need.every(function(x){return r[6].split(',').indexOf(x)>-1});if(a&&b&&c)out.push(i)});
+out.sort(function(x,y){return (norm(DATA[y][0]).indexOf(nq)>-1)-(norm(DATA[x][0]).indexOf(nq)>-1)});
+if(out.length){msg.textContent='Showing '+out.length+(out.length===1?' swap':' swaps')+'.';res.innerHTML=out.map(card).join('');return}
+if(nq){msg.textContent='No close match for “'+q.trim()+'”. Try a category instead:';var w=document.createElement('div');w.className='chips';w.style.gridColumn='1/-1';CAT.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){q='';inp.value='';cat=c;drawCats();render()};w.appendChild(b)});res.appendChild(w)}else{msg.textContent='No swaps match every preference you checked. Try unchecking one.'}}
+drawCats();render()}
+var STORES=[WF,SP,GE,ER];
+function money(n){return '$'+n.toFixed(2)}
+function num(v){return parseFloat(String(v).replace(/[^0-9.]/g,''))||0}
+function listPage(){var note='',armed=false,lastText='';
+view.innerHTML=`<section class='card'><div class='field' style='margin:0'><label for='bg'>What’s your weekly grocery budget?</label><input type='text' inputmode='decimal' id='bg' autocomplete='off' placeholder='For example: 75'></div></section><div id='out'></div>`;
+var bg=document.getElementById('bg'),out=document.getElementById('out');bg.value=state.budget;
+bg.addEventListener('input',function(){state.budget=bg.value;save();render()});
+function copyText(t){function ok(){note='Copied. Paste it into Notes or a message.';render()}function bad(){note='Copy didn’t work here. Select the list on screen and copy it manually.';render()}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,bad)}else{try{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var r=document.execCommand('copy');document.body.removeChild(a);if(r){ok()}else{bad()}}catch(e){bad()}}}
+function build(rows,total,budget){var NL=String.fromCharCode(10),L=['My CPG For Me grocery list'+(state.name?' for '+state.name:'')];if(budget)L.push('Weekly budget: '+money(budget));STORES.forEach(function(s){var rs=rows.filter(function(r){return DATA[r.i][3]===s});if(!rs.length)return;L.push('',s);rs.forEach(function(r){var d=DATA[r.i];L.push('- '+r.q+' x '+d[2]+' (instead of '+d[0]+') '+money(r.sub))})});L.push('','Estimated total: '+money(total));return L.join(NL)}
+function render(){var budget=num(state.budget),total=0;
+var rows=state.list.map(function(i){var q=state.qty[i]||1,r={i:i,q:q,sub:DATA[i][4]*q};total+=r.sub;r.run=total;return r});
+if(!rows.length){out.innerHTML=`<section class='card empty'><h2>Your list is empty</h2><p>Find cleaner swaps and tap Add to list to build your week.</p><a class='btn' style='text-decoration:none;display:inline-block' href='#search'>Find swaps</a></section>`;return}
+var over=budget>0&&total>budget,h='';lastText=build(rows,total,budget);
+h+=`<section class='card sum${over?' over':''}' role='status'><div class='tot'><span>Estimated total</span><b>${money(total)}</b></div>`+(budget?`<div class='bar'><i style='width:${Math.min(100,total/budget*100)}%'></i></div><p>${over?money(total-budget)+' over your '+money(budget)+' budget.':money(budget-total)+' left of your '+money(budget)+' budget.'}</p>`:`<p>Enter a weekly budget above to see how your list fits.</p>`)+`</section>`;
+STORES.forEach(function(s){var rs=rows.filter(function(r){return DATA[r.i][3]===s});if(!rs.length)return;var sub=rs.reduce(function(a,r){return a+r.sub},0);h+=`<section class='card'><h2 class='st'><span>${s}</span><span>${money(sub)}</span></h2><ul class='li'>`+rs.map(function(r){var d=DATA[r.i];return `<li><div class='nm'><b>${d[2]}</b><small>Instead of ${d[0]}</small>${budget&&r.run>budget?`<em class='flag'>Over budget</em>`:''}</div><div class='qt'><button type='button' class='sm' data-a='dec' data-i='${r.i}' aria-label='Fewer ${d[2]}'>−</button><span>${r.q}</span><button type='button' class='sm' data-a='inc' data-i='${r.i}' aria-label='More ${d[2]}'>+</button></div><div class='pr'>${money(r.sub)}</div><button type='button' class='rm' data-a='rm' data-i='${r.i}'>Remove</button></li>`}).join('')+`</ul></section>`});
+if(over){var need=state.tags.map(function(t){return CODES[TAGS.indexOf(t)]}).filter(Boolean),sg=[];
+rows.forEach(function(r){var o=DATA[r.i],ot=o[6].split(','),req=need.concat(['gf','df'].filter(function(c){return ot.indexOf(c)>-1})),best=null;DATA.forEach(function(d,j){if(j===r.i||state.list.indexOf(j)>-1||d[1]!==o[1]||d[4]>=o[4])return;var dt=d[6].split(',');if(!req.every(function(c){return dt.indexOf(c)>-1}))return;if(best===null||d[4]<DATA[best][4])best=j});if(best!==null)sg.push({i:r.i,j:best,save:(o[4]-DATA[best][4])*r.q})});
+sg.sort(function(a,b){return b.save-a.save});sg=sg.slice(0,4);
+h+=`<section class='card'><h2 class='st'><span>Lower-cost swaps</span></h2>`+(sg.length?`<ul class='li sg'>`+sg.map(function(g){var o=DATA[g.i],n=DATA[g.j];return `<li><div class='nm'><b>${n[2]}</b><small>Replaces ${o[2]}. ${n[3]}, ${money(n[4])} instead of ${money(o[4])}. Saves ${money(g.save)}.</small></div><button type='button' class='btn sm2' data-a='sw' data-i='${g.i}' data-j='${g.j}'>Swap</button></li>`}).join('')+`</ul>`:`<p class='note'>No cheaper swaps match your dietary needs. Try lowering a quantity or removing an item.</p>`)+`</section>`}
+h+=`<div class='tools'><button type='button' class='btn' data-a='copy'>Copy list</button><button type='button' class='btn alt' data-a='print'>Print list</button><button type='button' class='btn ghost' data-a='clear'>${armed?'Tap again to clear':'Clear list'}</button><span class='note' role='status'>${note}</span></div><p class='note'>Prices are estimates and availability varies by store.</p>`;
+out.innerHTML=h}
+out.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a,i=+b.dataset.i,j=+b.dataset.j;note='';if(a!=='clear')armed=false;
+if(a==='inc'){state.qty[i]=Math.min(9,(state.qty[i]||1)+1)}else if(a==='dec'){state.qty[i]=Math.max(1,(state.qty[i]||1)-1)}else if(a==='rm'){state.list.splice(state.list.indexOf(i),1);delete state.qty[i]}else if(a==='sw'){var k=state.list.indexOf(i);if(k>-1&&state.list.indexOf(j)<0){state.list[k]=j;state.qty[j]=state.qty[i]||1;delete state.qty[i]}}else if(a==='clear'){if(armed){state.list=[];state.qty={};armed=false}else{armed=true}}else if(a==='print'){try{window.print()}catch(x){note='Printing isn’t available here. Use Copy list instead.'}}else if(a==='copy'){copyText(lastText);return}
+save();updateCount();render();if(a==='inc'||a==='dec'){var f=out.querySelector(`[data-a='${a}'][data-i='${i}']`);if(f)f.focus()}});
+render()}
+var TITLES={home:'Home',search:'Brand search',list:'My list'};var routed=false;
+var routes={home:home,
+  search:searchPage,
+  list:listPage};
+function route(){
+  var r=(location.hash||"#home").slice(1);if(!routes[r])r="home";
+  routes[r]();
+  document.querySelectorAll("nav a").forEach(function(a){
+    if(a.dataset.route===r){a.setAttribute("aria-current","page")}else{a.removeAttribute("aria-current")}
+  });
+  window.scrollTo(0,0);updateCount();document.title=TITLES[r]+' | CPG For Me';if(routed)view.focus({preventScroll:true});routed=true;
+}
+window.addEventListener("hashchange",route);route();document.getElementById('skip').addEventListener('click',function(){view.focus()});
+})();
+</script>
+</body>
+</html>
